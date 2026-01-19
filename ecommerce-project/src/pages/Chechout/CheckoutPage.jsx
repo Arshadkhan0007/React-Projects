@@ -5,6 +5,8 @@ export function CheckoutPage() {
     return (
         <>
 
+            <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+
             <title>Chechout</title>
 
             <CheckoutHeader />
