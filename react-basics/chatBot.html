@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>ChatBot</title>
+    <link rel="stylesheet" href="chatBot.css">
+</head>
+
+<body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+
+        function ChatInput({ chatMessages, setChatMessages }) {
+
+            const [inputText, setInputText] = React.useState("");
+            const [isloading, setIsloading] = React.useState(false);
+
+
+            function saveInputText(event) {
+                // event.target gives you HTML element that invoked this event
+                setInputText(event.target.value);
+            }
+
+            function saveInputTextWithKeyDown(event) {
+                if (event.key === "Enter" && !isloading && inputText !== "") {
+                    sendMessage();
+                } else if (event.key === "Escape") {
+                    setInputText("");
+                }
+            }
+
+            async function sendMessage() {
+
+                if (inputText !== "") {
+
+                    setInputText("");
+
+                    const newChatMessages = [
+                        ...chatMessages,
+                        {
+                            message: inputText,
+                            sender: "user",
+                            id: crypto.randomUUID()
+                        }
+                    ];
+                    setChatMessages(newChatMessages);
+
+                    setChatMessages([
+                        ...newChatMessages,
+                        {
+                            message: "loading",
+                            sender: "robot",
+                            id: crypto.randomUUID()
+                        }
+                    ]);
+                    setIsloading(true);
+
+                    const response = await Chatbot.getResponseAsync(inputText);
+
+                    setChatMessages([
+                        ...newChatMessages,
+                        {
+                            message: response,
+                            sender: "robot",
+                            id: crypto.randomUUID()
+                        }
+                    ])
+                    setIsloading(false);
+
+                    setInputText("");
+                }
+            }
+
+            return (
+                <div className="input-field-container">
+                    <input
+                        className="input-field"
+                        placeholder="Send a message to ChatBot"
+                        size="30"
+                        onChange={saveInputText}
+                        onKeyDown={saveInputTextWithKeyDown}
+                        value={inputText}
+                    >
+                    </input> {/* JSX is stricter than HTML */}
+                    <button
+                        className="send-button"
+                        onClick={sendMessage}
+                    >Send</button>
+                </div>
+            );
+        }
+
+        function ChatMessage(props) {
+            const { message, sender } = props; //Object destructing
+            return (
+                <div className={
+                    sender === "user" 
+                    ? "chat-message-user" 
+                    : "chat-message-robot"
+                    }>
+                    {sender === "robot" && (
+                        <img src="robot.png" className="chat-display-picture" />
+                    )}
+                    {/*This is shortcut of if statement (Guard Operator), it means if the value of left is true return right*/}
+
+                    <div className="chat-message-text">
+                        {
+                            message === "loading" 
+                            ? (<img src="loading.gif" className="loading-gif" />)
+                            : (<> {message} </>)
+                        }
+                    </div>
+
+                    {sender === "user" && (
+                        <img src="user.png" className="chat-display-picture" />
+                    )}
+                </div>
+            );
+        }
+
+        function useAutoScroll(dependencies) {
+            const containerRef = React.useRef(null);
+            React.useEffect(() => {
+                const containerElem = containerRef.current;
+                if(containerElem) {
+                    containerElem.scrollTop = containerElem.scrollHeight;
+                }
+            }, [dependencies]);
+
+            return containerRef;
+        }
+
+        function ChatMessages({ chatMessages }) {
+
+            const chatMessagesRef = useAutoScroll([chatMessages]);
+
+            return (
+                <div 
+                    className="chat-messages-container"
+                    ref={chatMessagesRef}>
+                    {chatMessages.map((chatMessage) => {
+                        return (
+                            <ChatMessage
+                                message={chatMessage.message}
+                                sender={chatMessage.sender}
+                                key={chatMessage.id}
+                            />
+                        )
+                    })}
+                </div>
+            );
+        }
+
+        function App() {
+
+            const [chatMessages, setChatMessages] = React.useState([]);
+
+            return (
+                <div className="app-container">
+
+                    {chatMessages.length === 0 && <div className="welcome-text"> Welcome to the chatbot project! Send a message using the textbox below </div>}
+
+                    <ChatMessages
+                        chatMessages={chatMessages}
+                    />
+
+                    <ChatInput
+                        chatMessages={chatMessages}
+                        setChatMessages={setChatMessages}
+                    />
+                </div>
+            );
+        }
+
+        const container = document.querySelector(".js-container");
+        ReactDOM.createRoot(container).render(<App />);
+
+    </script>
+</body>
+
+</html>

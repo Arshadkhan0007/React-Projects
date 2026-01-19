@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>React Basics</title>
+</head>
+
+<body>
+    <div class="js-container"></div>
+
+    <!--This is how you load extrenal javaScript from anywhere on the internet using an URL-->
+    <script src="https://unpkg.com/supersimpledev@8.6.4/external-library.js"></script>
+
+    <!--These two script element load the react library-->
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <!--Babel is a compiler that transaltes JSX to JavaScript-->
+
+    <script type="text/babel"> // type="text/babel" basically tell translate the code within
+
+        const container = document.querySelector('.js-container');
+
+        // ReactDom.createRoot(HTML-Element) basically sets up react.
+        ReactDOM.createRoot(container).render('Welcome to SuperSimpleDev React Course'); 
+        // render() => Display
+        // Anthing react does only affects the 'container' so as to keep things isolated and organized.
+
+        // Writing HTML code directly in JavaScript (JSX)
+        const button = <button>Submit</button>
+        // The above code is a basically a shortcut for the following JavaScript code
+        // const button = document.createElement("button");
+        // button.innerHTML = "Submit";
+        
+    </script>
+</body>
+
+</html>

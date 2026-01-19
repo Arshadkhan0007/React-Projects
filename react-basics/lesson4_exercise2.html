@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        
+        * {
+            font-family: sans-serif;
+        }
+        
+        .js-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-fields {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-fields input {
+            
+            height: 30px;
+            max-width: 200px;
+
+            margin: 5px; 
+            border: 1px black solid;
+            border-radius: 5px;
+        }
+
+        .password-field {
+            display: flex;
+            align-items: center;
+        }
+
+        .password-field input {
+            flex-grow: 1;
+        }
+
+        .password-field button {
+            width: 50px;
+            height: 25px;
+        }
+
+        .buttons {
+            display: flex;
+        }
+
+        .buttons button {
+            color: white;
+
+            background-color: rgb(0, 123, 255);
+
+            height: 25px;
+            width: 75px;
+
+            margin: 5px;
+            border: none;
+            border-radius: 5px;;
+            padding: 5px;
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+        function PasswordField() {
+
+            const [showPassword, setShowPassword] = React.useState(false);
+
+            function handleClick() {
+                setShowPassword(!showPassword);
+            }
+
+            return (
+                <div className="password-field">
+                    <input type={showPassword ? "text" : "password"} placeholder="Password" /> 
+                    <button onClick={handleClick}>Show</button>
+                </div>
+            );
+        }
+
+        function LoginPage() {
+
+            return (
+                <>
+                    <h1>Hello, welcome to my website</h1>
+                    
+                    <div className="input-fields">
+                        <input type="email" placeholder="Email" />
+                        <PasswordField />
+                    </div>
+
+                    <div className="buttons">
+                        <button>Login</button>
+                        <button>Sign Up</button>
+                    </div>
+                </>
+            );
+        }
+
+        function App() {
+
+            
+
+            return(
+                <LoginPage />
+            ); 
+        }
+
+        const container = document.querySelector(".js-container");
+        ReactDOM.createRoot(container).render(<App />);
+
+    </script>
+    
+</body>
+</html>

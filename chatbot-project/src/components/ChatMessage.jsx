@@ -12,6 +12,7 @@ export function ChatMessage(props) {
                 ? "chat-message-user"
                 : "chat-message-robot"
         }>
+            
             {sender === "robot" && (
                 <img src={RobotProfileImage} className="chat-display-picture" />
             )}

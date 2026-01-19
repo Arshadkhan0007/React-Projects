@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+        body{
+            margin: 0px 10px;
+        }
+
+        .js-container {
+
+            background-color: rgb(222, 222, 222);
+
+            height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn {
+            color: white;
+
+            background-color: rgb(25, 135, 84);
+            
+            margin: 10px;
+            border: none;
+            border-radius: 2px;
+            padding: 5px;
+        }
+
+
+    </style>
+</head>
+<body>
+    
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+        function App () {
+
+            const [count, setCount] = React.useState(0);
+
+            function handleAutoClick() {
+                setAutoClick(!autoClick);
+            }
+
+            const countDisplayButtonElem = React.useRef(null);
+            function autoClick() {
+                const countBtn = countDisplayButtonElem.current;
+                if(countBtn) {
+                    setInterval(() => {
+                        countBtn.click();
+                    }, 1000);
+                }
+                
+            }
+
+
+            function updateCount() {
+                setCount(count + 1);
+            }
+
+            function resetCount() {
+                setCount(0);
+            }
+
+            return(
+                <>
+                    <button 
+                        className="btn"
+                        onClick={updateCount}
+                        ref={countDisplayButtonElem}>
+                        Clicked {count} {count === 1 ? "time" : "times"}
+                    </button>
+                    <button 
+                        className="btn"
+                        onClick={resetCount}>
+                            Reset
+                    </button>
+                    <button 
+                        className="btn"
+                        onClick={autoClick}>
+                            Auto Click
+                    </button>
+                </>
+            );
+            
+        }
+
+        const container = document.querySelector(".js-container");
+        ReactDOM.createRoot(container).render(<App />);
+
+    </script>
+
+</body>
+</html>
