@@ -1,4 +1,7 @@
 import { Header } from '../components/Header';
+import CartIcon from '../assets/images/icons/cart-icon.png';
+import CheckmarkWhiteIcon from "../assets/images/icons/checkmark-white.png";
+import CheckmarkIcon from "../assets/images/icons/checkmark.png"; 
 import './HomePage.css';
 
 export function HomePage() {
@@ -53,7 +56,7 @@ export function HomePage() {
                         <div className="product-spacer"></div>
 
                         <div className="added-to-cart">
-                            <img src="images/icons/checkmark.png" />
+                            <img src={CartIcon} />
                             Added
                         </div>
 
@@ -102,7 +105,7 @@ export function HomePage() {
                         <div className="product-spacer"></div>
 
                         <div className="added-to-cart">
-                            <img src="images/icons/checkmark.png" />
+                            <img src={CheckmarkWhiteIcon} />
                             Added
                         </div>
 
@@ -151,7 +154,7 @@ export function HomePage() {
                         <div className="product-spacer"></div>
 
                         <div className="added-to-cart">
-                            <img src="images/icons/checkmark.png" />
+                            <img src={CheckmarkIcon} />
                             Added
                         </div>
 
