@@ -1,3 +1,4 @@
+import axios from 'axios';
 import { Header } from '../components/Header';
 import { products } from '../../starting-code/data/products'
 import CartIcon from '../assets/images/icons/cart-icon.png';
@@ -13,6 +14,11 @@ export function HomePage() {
     }). then((data) => {
         console.log(data)
     });
+
+    axios.get('http://localhost:3000/api/products')
+    .then((response) => {
+        console.log(response.data);
+    })
 
     return (
         <>
