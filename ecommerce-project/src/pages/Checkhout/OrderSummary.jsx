@@ -1,5 +1,5 @@
 import dayjs from "dayjs";
-import { CartItemsDetailsGrid } from "./CartItemsDetailsGrid";
+import { CartItemDetailsGrid } from "./CartItemDetailsGrid";
 
 export function OrderSummary({cart, deliveryOptions}) {
     return (
@@ -16,7 +16,7 @@ export function OrderSummary({cart, deliveryOptions}) {
                                 Delivery date: {dayjs(selectedDeliveryOption.estimatedDeliveryTimeMs).format('dddd, MMMM D')}
                             </div>
 
-                            <CartItemsDetailsGrid 
+                            <CartItemDetailsGrid 
                                 item={item}
                                 deliveryOptions={deliveryOptions}
                             />

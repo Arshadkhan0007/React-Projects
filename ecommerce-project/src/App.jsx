@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react'
 import { HomePage } from './pages/Home/HomePage'
 import { CheckoutPage } from './pages/Checkhout/CheckoutPage'
 import { OrdersPage } from './pages/Orders/OrdersPage'
-import { Tracking } from './pages/Tracking'
-import { NotFoundPage } from './pages/NotFoundPage'
+import { Tracking } from './pages/Tracking/Tracking'
+import { NotFoundPage } from './pages/NotFound/NotFoundPage'
 import { Routes, Route } from 'react-router'
 import './App.css'
 
@@ -27,8 +27,8 @@ function App() {
       <Route index element={<HomePage cart={cart} />} />
       <Route path="/checkout" element={<CheckoutPage cart={cart} />} />
       <Route path="/orders" element={<OrdersPage cart={cart} />} />
-      <Route path="/tracking" element={<Tracking />} />
-      <Route path='*' element={<NotFoundPage />} />
+      <Route path="/tracking/:orderId/:productId" element={<Tracking cart={cart} />} />
+      <Route path='*' element={<NotFoundPage cart={cart} />} />
     </Routes>
 
   );
