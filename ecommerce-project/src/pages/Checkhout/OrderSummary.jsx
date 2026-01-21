@@ -1,7 +1,7 @@
 import dayjs from "dayjs";
 import { CartItemDetailsGrid } from "./CartItemDetailsGrid";
 
-export function OrderSummary({cart, deliveryOptions}) {
+export function OrderSummary({cart, deliveryOptions, loadCart}) {
     return (
         <div className="order-summary">
 
@@ -19,6 +19,7 @@ export function OrderSummary({cart, deliveryOptions}) {
                             <CartItemDetailsGrid 
                                 item={item}
                                 deliveryOptions={deliveryOptions}
+                                loadCart={loadCart}
                             />
                         </div>
                     );
