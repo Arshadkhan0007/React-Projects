@@ -8,6 +8,7 @@ export function CartItemDetailsGrid({ item, deliveryOptions, loadCart }) {
 
             <CartItemDetails 
                 item={item}
+                loadCart={loadCart}
             />
 
             <DeliveryOptions

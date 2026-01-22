@@ -1,6 +1,34 @@
+import axios from "axios";
 import { formatMoney } from "../../utils/money";
+import { Fragment, useState } from "react";
 
-export function CartItemDetails({ item }) {
+export function CartItemDetails({ item, loadCart }) {
+
+    const [updatingQuantity, setUpdatingQuantity] = useState(false);
+    const [updatedQuantity, setUpdatedQuantity] = useState(item.quantity);
+
+    const deleteCartItem = async () => {
+        await axios.delete(`/api/cart-items/${item.productId}`);
+        await loadCart();
+    };
+
+    const updateCartItemQuantity = async () => {
+        setUpdatingQuantity(true);
+    }
+
+
+    const updateQuantity = (event) => {
+        setUpdatedQuantity(Number(event.target.value));
+    };
+
+    const saveCartItemQuantity = async () => {
+        await axios.put(`api/cart-items/${item.productId}`, {
+            quantity: updatedQuantity
+        });
+        setUpdatingQuantity(false);
+        await loadCart();
+    }
+
     return (
 
         <div className="cart-item-details">
@@ -12,12 +40,19 @@ export function CartItemDetails({ item }) {
             </div>
             <div className="product-quantity">
                 <span>
-                    Quantity: <span className="quantity-label">{item.quantity}</span>
+                    Quantity: 
+                    {updatingQuantity 
+                    ? (<input className="quantity-selector" type="number" step="1" min="1" max="10" value={updatedQuantity} onChange={updateQuantity}></input>)
+                    : (<span className="quantity-label">{item.quantity}</span>)}
                 </span>
-                <span className="update-quantity-link link-primary">
-                    Update
+                <span className="update-quantity-link link-primary"
+                    onClick={updateCartItemQuantity}>
+                    {updatingQuantity
+                    ? (<span onClick={saveCartItemQuantity}>Save</span>)
+                    : (<>Update</>)}
                 </span>
-                <span className="delete-quantity-link link-primary">
+                <span className="delete-quantity-link link-primary" 
+                    onClick={deleteCartItem}>
                     Delete
                 </span>
             </div>

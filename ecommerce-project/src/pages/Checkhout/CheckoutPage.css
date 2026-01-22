@@ -209,3 +209,8 @@
   margin-top: 20px;
   margin-bottom: 19px;
 }
+
+.quantity-selector {
+  margin: 0px 5px;
+  width: 40px;
+}
