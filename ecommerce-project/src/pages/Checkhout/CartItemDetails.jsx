@@ -3,24 +3,20 @@ import { formatMoney } from "../../utils/money";
 import { Fragment, useState } from "react";
 
 export function CartItemDetails({ item, loadCart }) {
-
-    const [updatingQuantity, setUpdatingQuantity] = useState(false);
-    const [updatedQuantity, setUpdatedQuantity] = useState(item.quantity);
-
     const deleteCartItem = async () => {
         await axios.delete(`/api/cart-items/${item.productId}`);
         await loadCart();
     };
 
+    const [updatingQuantity, setUpdatingQuantity] = useState(false);
+    const [updatedQuantity, setUpdatedQuantity] = useState(item.quantity);
+
     const updateCartItemQuantity = async () => {
         setUpdatingQuantity(true);
     }
-
-
     const updateQuantity = (event) => {
         setUpdatedQuantity(Number(event.target.value));
     };
-
     const saveCartItemQuantity = async () => {
         await axios.put(`api/cart-items/${item.productId}`, {
             quantity: updatedQuantity
