@@ -14,7 +14,7 @@ export function OrdersDetails({ order, loadCart }) {
                     const addItemToCart = async () => {
                         await axios.post('/api/cart-items', {
                             productId: orderProduct.productId,
-                            quantity: orderProduct.quantity
+                            quantity: 1
                         });
 
                         await loadCart();

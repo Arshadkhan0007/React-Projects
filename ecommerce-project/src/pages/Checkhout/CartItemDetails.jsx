@@ -1,6 +1,6 @@
 import axios from "axios";
 import { formatMoney } from "../../utils/money";
-import { Fragment, useState } from "react";
+import { useState } from "react";
 
 export function CartItemDetails({ item, loadCart }) {
     const deleteCartItem = async () => {
@@ -15,7 +15,13 @@ export function CartItemDetails({ item, loadCart }) {
         setUpdatingQuantity(true);
     }
     const updateQuantity = (event) => {
-        setUpdatedQuantity(Number(event.target.value));
+        if(event.key === "Enter") {
+            saveCartItemQuantity(Number(event.target.value));
+        } else if (event.key === "Escape") {
+            setUpdatingQuantity(false);
+        } else {
+            setUpdatedQuantity(Number(event.target.value));
+        }
     };
     const saveCartItemQuantity = async () => {
         await axios.put(`api/cart-items/${item.productId}`, {
@@ -38,7 +44,7 @@ export function CartItemDetails({ item, loadCart }) {
                 <span>
                     Quantity: 
                     {updatingQuantity 
-                    ? (<input className="quantity-selector" type="number" step="1" min="1" max="10" value={updatedQuantity} onChange={updateQuantity}></input>)
+                    ? (<input className="quantity-selector" type="number" step="1" min="1" max="10" value={updatedQuantity} onChange={updateQuantity} onKeyDown={updateQuantity}></input>)
                     : (<span className="quantity-label">{item.quantity}</span>)}
                 </span>
                 <span className="update-quantity-link link-primary"
