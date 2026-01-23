@@ -9,6 +9,9 @@ export function Tracking({ cart }) {
     const { orderId, productId } = useParams();
     const [order, setOrder] = useState(null);
 
+    /* 
+        Whenever orderId has been given in the URL, this useEffect() gets that particular order object from the backend 
+    */
     useEffect(() => {
         const getTrackingData = async () => {
             const response = await axios.get(`/api/orders/${orderId}?expand=products`);
@@ -18,8 +21,12 @@ export function Tracking({ cart }) {
         getTrackingData();
     }, [orderId]);
 
+    /* If the order isn't found it returns nothing */
     if (!order) { return null; }
 
+    /* 
+        If order has been found then, using the productId the required product is extracted from the orders object  
+    */
     const product = order.products.find((product) => {
         return product.productId === productId;
     })

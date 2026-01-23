@@ -1,14 +1,16 @@
 import axios from 'axios';
-import { useState, useEffect, Fragment } from 'react';
-import '../../components/Header';
+import { useState, useEffect} from 'react';
 import { Header } from '../../components/Header';
-
-import './OrdersPage.css'
 import { OrderDetailsGrid } from './OrderDetailsGrid';
+import './OrdersPage.css'
 
 export function OrdersPage({ cart, loadCart }) {
 
     const [orders, setOrders] = useState([]);
+
+    /* 
+        Whenever the orders page is loaded, latest data is requested from the backed a stored in orders (useState) 
+    */
     useEffect(() => {
         const getOrdersData = async () => {
             const response = await axios.get("/api/orders?expand=products");
@@ -16,7 +18,7 @@ export function OrdersPage({ cart, loadCart }) {
         }
 
         getOrdersData();
-    }, [])
+    }, []);
 
     return (
         <>

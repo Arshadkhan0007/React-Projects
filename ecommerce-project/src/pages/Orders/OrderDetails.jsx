@@ -1,6 +1,7 @@
 import dayjs from "dayjs";
 import BuyAgainIcon from "../../assets/images/icons/buy-again.png";
 import { Fragment } from "react";
+import { Link } from "react-router"; 
 import axios from "axios";
 
 export function OrdersDetails({ order, loadCart }) {
@@ -11,6 +12,7 @@ export function OrdersDetails({ order, loadCart }) {
             {
                 order.products.map((orderProduct) => {
 
+                    /* This is simply a buy again feature */
                     const addItemToCart = async () => {
                         await axios.post('/api/cart-items', {
                             productId: orderProduct.productId,
@@ -43,11 +45,12 @@ export function OrdersDetails({ order, loadCart }) {
                             </div>
 
                             <div className="product-actions">
-                                <a href={`/tracking/${order.id}/${orderProduct.product.id}`}>
+                                {/* This button redirects to tracking page */}
+                                <Link to={`/tracking/${order.id}/${orderProduct.product.id}`}>
                                     <button className="track-package-button button-secondary">
                                         Track package
                                     </button>
-                                </a>
+                                </Link>
                             </div>
                         </Fragment>
                     );

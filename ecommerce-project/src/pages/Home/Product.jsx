@@ -6,8 +6,15 @@ import CheckmarkIcon from "../../assets/images/icons/checkmark.png"
 export function Product({ product, loadCart }) {
 
     const [quantity, setQuantity] = useState(1);
+    /* Here isAdded it not directly shown in UI but it does affect element, so it has to be in useState() */
     const [isAdded, setIsAdded] = useState(false);
 
+    /* 
+        addToCart() function sends a post request to backend to update quantity of an item  in the cart.
+        Then calls loadCart() so the changes are reflected on the UI
+        
+        It also sets isAdded to true so that, UI element are visible (`chekmark` Added) for some time (2 sec) and then sets isAdded back to false making UI element are invisible again.
+    */
     const addToCart = async () => {
         await axios.post("/api/cart-items", {
             productId: product.id,
@@ -23,6 +30,10 @@ export function Product({ product, loadCart }) {
 
     };
 
+    /* 
+        selectQuantity() function updates the quantity (useState) so that it is reflected on the UI 
+        Later on when the save button is clicked addToCart() function is called to update the item's quantity.
+    */
     const selectQuantity = (event) => {
         setQuantity(Number(event.target.value));
     }
@@ -70,8 +81,7 @@ export function Product({ product, loadCart }) {
             <div className="added-to-cart" style={
                 isAdded ? {opacity: 1} : {opacity: 0}
             }>
-                <img src={CheckmarkIcon} />
-                Added
+                <img src={CheckmarkIcon} /> Added
             </div>
 
             <button className="add-to-cart-button button-primary"

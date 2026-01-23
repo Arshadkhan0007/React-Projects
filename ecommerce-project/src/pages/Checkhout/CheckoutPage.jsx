@@ -10,6 +10,7 @@ export function CheckoutPage({ cart, loadCart }) {
     const [deliveryOptions, setDeliveryOptions] = useState([]);
     const [paymentSummary, setPaymentSummary] = useState(null);
 
+    /* Loads delivery options from the back-end once after this page gets loaded */
     useEffect(() => {
         const getCheckoutData = async () => {
             const response = await axios.get('/api/delivery-options?expand=estimatedDeliveryTime');
@@ -19,6 +20,9 @@ export function CheckoutPage({ cart, loadCart }) {
         getCheckoutData();
     }, []);
 
+    /* 
+        Loads delivery options from the back-end once after this page gets loaded and when anything is added into the cart 
+    */
     useEffect(() => {
         const updatePaymentSummary = async () => {
             const response = await axios.get('/api/payment-summary');

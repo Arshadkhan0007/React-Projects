@@ -4,8 +4,14 @@ import { useNavigate } from "react-router";
 
 export function PaymentSummary({paymentSummary, loadCart}) {
 
+    /* 
+        useNavigate() is used to navigate to other pages 
+    */
     const navigate = useNavigate();
 
+    /* 
+        When place order button is clicked, this function creates an order in the backend, then reloads the cart (so cart shows 0 items now) and finally navigates to the orders page 
+    */
     const createOrder = async () => {
         await axios.post("/api/orders");
         await loadCart();

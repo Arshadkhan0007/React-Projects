@@ -1,6 +1,7 @@
 import { OrdersDetails } from './OrderDetails';
 import { OrderHeader } from './OrderHeader';
 
+/* OrderDetailsGrid iterates through orders and creates a div for each order */
 export function OrderDetailsGrid({ orders, loadCart }) {
     return (
         <div className="orders-grid">

@@ -1,6 +1,7 @@
 import dayjs from "dayjs";
 import { formatMoney } from "../../utils/money";
 
+/* This displays order-date, order-total and order-id on top of each order div as a header */
 export function OrderHeader({ order }) {
     return (
         <div className="order-header">

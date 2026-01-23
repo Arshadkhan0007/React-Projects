@@ -12,15 +12,23 @@ function App() {
 
   const [cart, setCart] = useState([]);
 
+  /*
+    loadCart() function loads the latest cart object from the backend and sets it into cart (useState)
+    This method will be called when ever anything is added into the cart, so that our application stays responsive
+  */
   const loadCart = async () => {
     const response = await axios.get('/api/cart-items?expand=product');
     setCart(response.data);
   };
 
+  /*
+    It loads the cart once after the application has been started. 
+  */
   useEffect(() => {
     loadCart();
   }, [])
 
+  /* This line is here so that you can use axios in browers console to reset to default values */
   window.axios = axios;
 
   return (

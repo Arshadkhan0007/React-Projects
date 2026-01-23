@@ -12,12 +12,15 @@ export function DeliveryOptions({ deliveryOptions, item, loadCart }) {
             {
                 deliveryOptions.map((option) => {
 
+                    // Default shipping price text
                     let priceString = "FREE Shipping";
 
+                    // If shipping is not free, format the price
                     if (option.priceCents > 0) {
                         priceString = `${formatMoney(option.priceCents)} - Shipping`;
                     }
 
+                    // Function that runs when a delivery option is selected and updates the delivery option in the backend
                     const updateDeliveryOption = async () => {
                         await axios.put(`api/cart-items/${item.productId}`, {
                             deliveryOptionId: option.id
@@ -30,7 +33,7 @@ export function DeliveryOptions({ deliveryOptions, item, loadCart }) {
                         <div key={option.id} className="delivery-option"
                             onClick={updateDeliveryOption}>
                             <input type="radio"
-                                checked={option.id === item.deliveryOptionId}
+                                checked={option.id === item.deliveryOptionId} //Checked if selected
                                 onChange={() => {}}
                                 className="delivery-option-input"
                                 name={`delivery-option-${item.productId}`} />
